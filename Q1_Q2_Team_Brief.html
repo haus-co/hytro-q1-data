@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hytro | Q1 2026 Review & Q2 Action Plan</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --bg:    #0d0f14;
+  --surf:  #161920;
+  --surf2: #1e2230;
+  --bdr:   #252830;
+  --text:  #f0f2f5;
+  --muted: #6b7280;
+  --teal:  #00d4aa;
+  --red:   #f05060;
+  --yellow:#f7a84f;
+  --green: #22c55e;
+  --blue:  #4f8ef7;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+  line-height: 1.6;
+}
+
+/* ─── COVER ─── */
+.cover {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 80px 40px;
+  border-bottom: 1px solid var(--bdr);
+  position: relative;
+  background: radial-gradient(ellipse at 50% 0%, rgba(0,212,170,.06) 0%, transparent 70%);
+}
+.cover-tag {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 28px;
+}
+.cover-title {
+  font-size: clamp(36px, 6vw, 64px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -1px;
+  margin-bottom: 20px;
+}
+.cover-sub {
+  font-size: 16px;
+  color: var(--muted);
+  margin-bottom: 64px;
+  max-width: 480px;
+}
+.cover-kpis {
+  display: flex;
+  gap: 48px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.ckpi { text-align: center; }
+.ckpi-val {
+  font-size: clamp(40px, 5vw, 56px);
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+.ckpi-lbl {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.cover-date {
+  position: absolute;
+  bottom: 28px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.cover-sep {
+  width: 1px;
+  height: 56px;
+  background: var(--bdr);
+  align-self: center;
+}
+
+/* ─── SECTIONS ─── */
+.section {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 88px 40px;
+  border-bottom: 1px solid var(--bdr);
+}
+.section:last-of-type { border-bottom: none; }
+
+.sec-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 14px;
+}
+.sec-title {
+  font-size: clamp(26px, 3.5vw, 40px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+  margin-bottom: 10px;
+}
+.sec-sub {
+  font-size: 16px;
+  color: var(--muted);
+  margin-bottom: 52px;
+  max-width: 600px;
+}
+
+/* ─── MONTH CARDS ─── */
+.month-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+@media (max-width: 640px) { .month-row { grid-template-columns: 1fr; } }
+
+.month-card {
+  background: var(--surf);
+  border: 1px solid var(--bdr);
+  border-radius: 12px;
+  padding: 28px 24px;
+}
+.mc-month {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.mc-actual {
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+.mc-budget {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.mc-att {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+.mc-att.good  { background: rgba(34,197,94,.12); color: #22c55e; border: 1px solid rgba(34,197,94,.2); }
+.mc-att.bad   { background: rgba(240,80,96,.12); color: #f05060; border: 1px solid rgba(240,80,96,.2); }
+.mc-att.warn  { background: rgba(247,168,79,.12); color: #f7a84f; border: 1px solid rgba(247,168,79,.2); }
+.mc-gap { font-size: 12px; margin-top: 8px; }
+
+/* ─── CHART WRAPPER ─── */
+.chart-card {
+  background: var(--surf);
+  border: 1px solid var(--bdr);
+  border-radius: 12px;
+  padding: 28px 24px 20px;
+  margin-bottom: 32px;
+}
+.chart-card-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  margin-bottom: 20px;
+}
+.chart-card canvas { max-height: 240px; }
+
+/* ─── CALLOUT BOXES ─── */
+.callout {
+  border-radius: 0 10px 10px 0;
+  padding: 22px 24px;
+  margin: 32px 0;
+}
+.callout.teal  { background: rgba(0,212,170,.06); border-left: 3px solid var(--teal); }
+.callout.red   { background: rgba(240,80,96,.07); border-left: 3px solid var(--red); }
+.callout.yellow{ background: rgba(247,168,79,.07); border-left: 3px solid var(--yellow); }
+
+.callout-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+.callout.teal  .callout-label { color: var(--teal); }
+.callout.red   .callout-label { color: var(--red); }
+.callout.yellow .callout-label { color: var(--yellow); }
+.callout-text { font-size: 15px; line-height: 1.65; }
+
+/* ─── CHANNEL TABLE ─── */
+.dt {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin-bottom: 8px;
+}
+.dt th {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--bdr);
+  text-align: left;
+}
+.dt td {
+  padding: 14px 14px;
+  border-bottom: 1px solid rgba(255,255,255,.04);
+  vertical-align: middle;
+}
+.dt tr:last-child td { border-bottom: none; }
+.dt tbody tr:hover td { background: rgba(255,255,255,.02); }
+.dt tr.total td {
+  background: var(--surf2);
+  font-weight: 700;
+  border-top: 1px solid var(--bdr);
+}
+.pill {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 5px;
+}
+.pill.g  { background: rgba(34,197,94,.12);  color: #22c55e; }
+.pill.r  { background: rgba(240,80,96,.12);  color: #f05060; }
+.pill.y  { background: rgba(247,168,79,.12); color: #f7a84f; }
+.pill.t  { background: rgba(0,212,170,.12);  color: #00d4aa; }
+
+/* ─── GEO CARDS ─── */
+.geo-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+@media (max-width: 540px) { .geo-row { grid-template-columns: 1fr; } }
+
+.geo-card {
+  background: var(--surf);
+  border: 1px solid var(--bdr);
+  border-radius: 12px;
+  padding: 24px;
+}
+.geo-name { font-size: 11px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.geo-val  { font-size: 30px; font-weight: 800; line-height: 1; margin-bottom: 6px; }
+.geo-bud  { font-size: 13px; color: var(--muted); }
+
+/* ─── BIG NUMBERS ─── */
+.big-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin: 32px 0;
+}
+@media (max-width: 540px) { .big-pair { grid-template-columns: 1fr; } }
+
+.big-card {
+  background: var(--surf);
+  border: 1px solid var(--bdr);
+  border-radius: 12px;
+  padding: 36px 28px;
+  text-align: center;
+}
+.big-card-val  { font-size: clamp(36px, 4vw, 48px); font-weight: 800; line-height: 1; margin-bottom: 10px; }
+.big-card-lbl  { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+/* ─── PROGRESS BARS ─── */
+.progress-block {
+  background: var(--surf);
+  border: 1px solid var(--bdr);
+  border-radius: 12px;
+  padding: 28px 24px;
+  margin-bottom: 24px;
+}
+.pb-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+.pb-row { margin-bottom: 20px; }
+.pb-row:last-child { margin-bottom: 0; }
+.pb-labels {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 6px;
+}
+.pb-name  { font-size: 14px; font-weight: 600; }
+.pb-amount{ font-size: 16px; font-weight: 800; }
+.pb-track {
+  height: 8px;
+  background: var(--bdr);
+  border-radius: 4px;
+  overflow: visible;
+}
+.pb-fill  { height: 100%; border-radius: 4px; position: relative; }
+.pb-pct   { font-size: 11px; color: var(--muted); margin-top: 4px; text-align: right; }
+
+/* ─── ACTION CARDS ─── */
+.action-list { display: grid; gap: 14px; margin-top: 8px; }
+
+.action-card {
+  background: var(--surf);
+  border: 1px solid var(--bdr);
+  border-radius: 12px;
+  padding: 24px 24px;
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  transition: border-color .2s;
+}
+.action-card:hover { border-color: rgba(0,212,170,.3); }
+.action-card.urgent { border-color: rgba(240,80,96,.25); }
+.action-card.urgent:hover { border-color: rgba(240,80,96,.5); }
+
+.ac-num {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 800;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.ac-num.teal   { background: rgba(0,212,170,.15); color: var(--teal); border: 1px solid rgba(0,212,170,.3); }
+.ac-num.red    { background: rgba(240,80,96,.15);  color: var(--red);  border: 1px solid rgba(240,80,96,.3); }
+.ac-num.yellow { background: rgba(247,168,79,.15); color: var(--yellow); border: 1px solid rgba(247,168,79,.3); }
+
+.ac-content {}
+.ac-when  { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+.ac-title { font-size: 17px; font-weight: 700; margin-bottom: 8px; line-height: 1.3; }
+.ac-desc  { font-size: 14px; color: var(--muted); line-height: 1.65; }
+.ac-owner { font-size: 12px; color: var(--teal); font-weight: 600; margin-top: 10px; }
+
+/* ─── FOOTER ─── */
+.footer {
+  text-align: center;
+  padding: 44px 40px;
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid var(--bdr);
+}
+
+/* ─── DIVIDER ─── */
+hr.div { border: none; border-top: 1px solid var(--bdr); margin: 40px 0; }
+
+/* ─── FACT ROW ─── */
+.fact-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 32px;
+}
+@media (max-width: 640px) { .fact-row { grid-template-columns: 1fr; } }
+.fact-card {
+  background: var(--surf);
+  border: 1px solid var(--bdr);
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+}
+.fact-val { font-size: 32px; font-weight: 800; line-height: 1; margin-bottom: 6px; }
+.fact-lbl { font-size: 12px; color: var(--muted); line-height: 1.4; }
+
+/* ─── FUNNEL STRIP ─── */
+.funnel-strip {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2px;
+  margin: 32px 0;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--bdr);
+}
+.funnel-stage {
+  background: var(--surf);
+  padding: 24px 20px;
+  position: relative;
+}
+.funnel-stage:not(:first-child) { border-left: 1px solid var(--bdr); }
+.fs-label { font-size: 10px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.fs-title { font-size: 15px; font-weight: 800; margin-bottom: 14px; }
+.fs-fn { margin-bottom: 12px; }
+.fs-fn:last-child { margin-bottom: 0; }
+.fs-fn-label { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 5px; }
+.fs-fn-label.sales { color: var(--teal); }
+.fs-fn-label.mktg  { color: var(--blue); }
+.fs-items { list-style: none; }
+.fs-items li { font-size: 12px; color: var(--muted); padding: 2px 0; line-height: 1.5; }
+.fs-items li::before { content: '·'; margin-right: 6px; }
+@media (max-width: 680px) { .funnel-strip { grid-template-columns: 1fr; } .funnel-stage:not(:first-child) { border-left: none; border-top: 1px solid var(--bdr); } }
+
+/* ─── FUNCTION COLUMNS ─── */
+.func-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 32px 0; }
+@media (max-width: 640px) { .func-grid { grid-template-columns: 1fr; } }
+.func-col { background: var(--surf); border: 1px solid var(--bdr); border-radius: 12px; overflow: hidden; }
+.func-head { padding: 16px 22px; border-bottom: 1px solid var(--bdr); display: flex; align-items: center; gap: 10px; }
+.func-icon { font-size: 18px; }
+.func-name { font-size: 15px; font-weight: 800; }
+.func-body { padding: 20px 22px; }
+.q-block { margin-bottom: 20px; }
+.q-block:last-child { margin-bottom: 0; }
+.q-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; padding-bottom: 4px; border-bottom: 1px solid var(--bdr); }
+.q-items { list-style: none; margin-top: 8px; }
+.q-items li { font-size: 13px; color: var(--muted); padding: 5px 0; border-bottom: 1px solid rgba(255,255,255,.03); line-height: 1.5; }
+.q-items li::before { content: '→'; color: var(--teal); margin-right: 8px; font-size: 11px; }
+.q-items.blue li::before { color: var(--blue); }
+
+/* ─── COLLEGE TRACK ─── */
+.college-track {
+  background: rgba(79,142,247,.05);
+  border: 1px solid rgba(79,142,247,.2);
+  border-radius: 12px;
+  padding: 28px 24px;
+  margin: 32px 0;
+}
+.ct-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+.ct-badge { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--blue); background: rgba(79,142,247,.12); padding: 3px 10px; border-radius: 4px; }
+.ct-title { font-size: 16px; font-weight: 800; }
+.ct-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+@media (max-width: 680px) { .ct-steps { grid-template-columns: 1fr 1fr; } }
+.ct-step { background: rgba(0,0,0,.25); border-radius: 8px; padding: 16px 14px; }
+.ct-month { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--blue); margin-bottom: 6px; }
+.ct-action { font-size: 13px; font-weight: 700; margin-bottom: 5px; }
+.ct-detail { font-size: 12px; color: var(--muted); line-height: 1.45; }
+
+/* ─── CADENCE ─── */
+.cadence-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 36px; }
+@media (max-width: 680px) { .cadence-strip { grid-template-columns: 1fr 1fr; } }
+.cad-card { background: var(--surf2); border: 1px solid var(--bdr); border-radius: 10px; padding: 18px 16px; }
+.cad-freq { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--teal); margin-bottom: 6px; }
+.cad-name { font-size: 14px; font-weight: 700; margin-bottom: 5px; }
+.cad-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+/* ─── QUOTE / LARGE TEXT ─── */
+.big-statement {
+  font-size: clamp(20px, 2.5vw, 28px);
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text);
+  padding: 36px 40px;
+  border: 1px solid var(--bdr);
+  border-radius: 12px;
+  background: var(--surf);
+  margin: 40px 0;
+  position: relative;
+}
+.big-statement::before {
+  content: '"';
+  position: absolute;
+  top: -16px;
+  left: 32px;
+  font-size: 64px;
+  color: var(--teal);
+  line-height: 1;
+  font-family: Georgia, serif;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ COVER ═══════════════════════════════ -->
+<div class="cover">
+  <div class="cover-tag">Hytro · Revenue Review</div>
+  <h1 class="cover-title">Q1 2026 Review<br>& Road to Budget</h1>
+  <p class="cover-sub">What happened in Q1, what it means, and exactly what Sales and Marketing are doing about it for the rest of the year.</p>
+
+  <div class="cover-kpis">
+    <div class="ckpi">
+      <div class="ckpi-val" style="color:var(--text)">£106,798</div>
+      <div class="ckpi-lbl">Q1 Cash Revenue</div>
+    </div>
+    <div class="cover-sep"></div>
+    <div class="ckpi">
+      <div class="ckpi-val" style="color:var(--muted)">£216,845</div>
+      <div class="ckpi-lbl">Q1 Budget</div>
+    </div>
+    <div class="cover-sep"></div>
+    <div class="ckpi">
+      <div class="ckpi-val" style="color:var(--red)">49%</div>
+      <div class="ckpi-lbl">Q1 Attainment</div>
+    </div>
+  </div>
+  <div class="cover-date">18 March 2026 · Revenue source: Xero · Pipeline: Pipedrive</div>
+</div>
+
+
+<!-- ═══════════════════════════════ S1: THE Q1 STORY ═══════════════════════════════ -->
+<div class="section">
+  <div class="sec-eyebrow">01 · Q1 Review</div>
+  <h2 class="sec-title">January worked.<br>February didn't.</h2>
+  <p class="sec-sub">The Q1 miss was not a slow decline across three months. It was one catastrophic month.</p>
+
+  <div class="month-row">
+    <div class="month-card" style="border-color:rgba(34,197,94,.25)">
+      <div class="mc-month">January 2026</div>
+      <div class="mc-actual" style="color:var(--green)">£53,803</div>
+      <div class="mc-budget">Budget: £50,905</div>
+      <div class="mc-att good">✓ 106% — Above budget</div>
+    </div>
+    <div class="month-card" style="border-color:rgba(240,80,96,.35)">
+      <div class="mc-month">February 2026</div>
+      <div class="mc-actual" style="color:var(--red)">£24,377</div>
+      <div class="mc-budget">Budget: £69,161</div>
+      <div class="mc-att bad">✗ 35% — Severe miss</div>
+      <div class="mc-gap" style="color:var(--red)">Gap: −£44,784</div>
+    </div>
+    <div class="month-card" style="border-color:rgba(247,168,79,.25)">
+      <div class="mc-month">March 2026 · MTD (18 days)</div>
+      <div class="mc-actual" style="color:var(--yellow)">£28,618</div>
+      <div class="mc-budget">Budget: £96,779 · Proj: ~£49k</div>
+      <div class="mc-att warn">⚑ Month in progress</div>
+    </div>
+  </div>
+
+  <div class="chart-card">
+    <div class="chart-card-title">Monthly Actual vs Budget — Cash Revenue</div>
+    <canvas id="monthlyChart"></canvas>
+  </div>
+
+  <div class="callout red">
+    <div class="callout-label">The February Question</div>
+    <div class="callout-text">
+      February's £44,784 shortfall drove the majority of the Q1 miss. January demonstrates that the commercial model
+      <strong>can and does perform above budget</strong> — there is nothing structurally broken.
+      The question is: what specifically stopped closing in February, and is that risk still present in March and Q2?
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════ S2: WHERE THE GAP LIVES ═══════════════════════════════ -->
+<div class="section">
+  <div class="sec-eyebrow">02 · Channel & Territory</div>
+  <h2 class="sec-title">Where the gap lives.</h2>
+  <p class="sec-sub">Two channels account for the structural miss. Two others are outperforming budget.</p>
+
+  <table class="dt">
+    <thead>
+      <tr>
+        <th>Channel</th>
+        <th style="text-align:right">Q1 Actual</th>
+        <th style="text-align:right">Q1 Budget</th>
+        <th style="text-align:right">Attainment</th>
+        <th>What it means</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Pro Sport</strong></td>
+        <td style="text-align:right">£54,226</td>
+        <td style="text-align:right">£147,620</td>
+        <td style="text-align:right"><span class="pill r">37%</span></td>
+        <td>Primary channel. Pipeline volume and close speed are the constraint.</td>
+      </tr>
+      <tr>
+        <td><strong>College</strong></td>
+        <td style="text-align:right">£3,941</td>
+        <td style="text-align:right">£35,225</td>
+        <td style="text-align:right"><span class="pill r">11%</span></td>
+        <td>Institutional contracts haven't landed. Q3 Jul–Aug is the real target.</td>
+      </tr>
+      <tr>
+        <td>DTC</td>
+        <td style="text-align:right">£34,336</td>
+        <td style="text-align:right">£24,000</td>
+        <td style="text-align:right"><span class="pill g">143%</span></td>
+        <td>Above budget. Outperforming.</td>
+      </tr>
+      <tr>
+        <td>Military</td>
+        <td style="text-align:right">£10,887</td>
+        <td style="text-align:right">£10,000</td>
+        <td style="text-align:right"><span class="pill g">109%</span></td>
+        <td>On target.</td>
+      </tr>
+      <tr>
+        <td>Perf. Rehab</td>
+        <td style="text-align:right">£3,409</td>
+        <td style="text-align:right" style="color:var(--muted)">—</td>
+        <td style="text-align:right"><span class="pill t">Upside</span></td>
+        <td>No budget set. Incremental revenue.</td>
+      </tr>
+      <tr class="total">
+        <td>Total Cash Revenue</td>
+        <td style="text-align:right">£106,798</td>
+        <td style="text-align:right">£216,845</td>
+        <td style="text-align:right"><span class="pill r">49%</span></td>
+        <td></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout teal" style="margin-top:32px">
+    <div class="callout-label">Important</div>
+    <div class="callout-text">
+      DTC and Military are both <strong>above budget</strong>. The Q1 miss is not company-wide underperformance —
+      it is concentrated entirely in Pro Sport and College, which together carry 78% of the annual cash budget.
+      The business is commercially capable. The focus and resource problem is in the two highest-value channels.
+    </div>
+  </div>
+
+  <hr class="div">
+
+  <div style="font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:20px;">Geography — PS & College Only (Xero actuals)</div>
+  <div class="geo-row">
+    <div class="geo-card">
+      <div class="geo-name">🇺🇸 North America</div>
+      <div class="geo-val" style="color:var(--yellow)">£37,483</div>
+      <div class="geo-bud">vs £90,351 Q1 budget · <strong style="color:var(--yellow)">41%</strong></div>
+    </div>
+    <div class="geo-card">
+      <div class="geo-name">🌍 International (UK + EU + ROW combined)</div>
+      <div class="geo-val" style="color:var(--red)">£20,684</div>
+      <div class="geo-bud">vs £92,494 Q1 budget · <strong style="color:var(--red)">22%</strong></div>
+    </div>
+  </div>
+  <div style="font-size:12px;color:var(--muted);padding:0 2px;">
+    Xero reports all international territories as a single combined figure (Jan £4,876 · Feb £5,056 · Mar £10,752). Individual UK / EU / ROW splits are not available from Xero — a Pipedrive reconciliation is required to understand how much may be won but not yet invoiced.
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════ S3: THE MATH ═══════════════════════════════ -->
+<div class="section">
+  <div class="sec-eyebrow">03 · What the Rest of the Year Requires</div>
+  <h2 class="sec-title">The numbers don't lie.</h2>
+  <p class="sec-sub">Closing the full-year budget gap requires a step-change in monthly performance — starting now.</p>
+
+  <div class="big-pair">
+    <div class="big-card">
+      <div class="big-card-val" style="color:var(--red)">£1,733,297</div>
+      <div class="big-card-lbl">Total revenue still needed<br>to hit full-year budget</div>
+    </div>
+    <div class="big-card">
+      <div class="big-card-val" style="color:var(--yellow)">£192,589</div>
+      <div class="big-card-lbl">Required every month<br>for the next 9 months</div>
+    </div>
+  </div>
+
+  <div class="progress-block">
+    <div class="pb-title">Remaining Budget by Quarter — All Channels</div>
+
+    <div class="pb-row">
+      <div class="pb-labels">
+        <span class="pb-name">Q2 &nbsp;<span style="font-size:13px;font-weight:400;color:var(--muted)">April – June</span></span>
+        <span class="pb-amount" style="color:var(--blue)">£322,006</span>
+      </div>
+      <div class="pb-track">
+        <div class="pb-fill" style="width:20%;background:var(--blue)"></div>
+      </div>
+      <div class="pb-pct">20% of remaining budget</div>
+    </div>
+
+    <div class="pb-row">
+      <div class="pb-labels">
+        <span class="pb-name">Q3 &nbsp;<span style="font-size:13px;font-weight:400;color:var(--muted)">July – September &nbsp;</span><span class="pill r" style="font-size:10px">Make or break</span></span>
+        <span class="pb-amount" style="color:var(--red)">£841,849</span>
+      </div>
+      <div class="pb-track">
+        <div class="pb-fill" style="width:52%;background:var(--red)"></div>
+      </div>
+      <div class="pb-pct">52% of remaining budget</div>
+    </div>
+
+    <div class="pb-row">
+      <div class="pb-labels">
+        <span class="pb-name">Q4 &nbsp;<span style="font-size:13px;font-weight:400;color:var(--muted)">October – December</span></span>
+        <span class="pb-amount" style="color:var(--teal)">£459,404</span>
+      </div>
+      <div class="pb-track">
+        <div class="pb-fill" style="width:28%;background:var(--teal)"></div>
+      </div>
+      <div class="pb-pct">28% of remaining budget</div>
+    </div>
+  </div>
+
+  <div class="callout yellow">
+    <div class="callout-label">Q3 Is a Pipeline Problem — Starting This Week</div>
+    <div class="callout-text">
+      July–September = <strong>£841,849</strong>. That is 52% of all remaining budget in just three months.
+      July alone has the single largest monthly target of the year (<strong>£276,144 cash · £263k PS+C</strong>).
+      The deals that close in July are being qualified <em>right now in April</em>.
+      Every week of delayed pipeline build in Q2 directly reduces Q3 attainment — there is no way to recover it later.
+    </div>
+  </div>
+
+  <div class="fact-row" style="margin-top:40px;">
+    <div class="fact-card">
+      <div class="fact-val" style="color:var(--red)">32%</div>
+      <div class="fact-lbl">PS+C Q1 attainment<br>£58k of £183k budget</div>
+    </div>
+    <div class="fact-card">
+      <div class="fact-val" style="color:var(--yellow)">£1.39M</div>
+      <div class="fact-lbl">PS+C still needed<br>in 9 months = £154k/month</div>
+    </div>
+    <div class="fact-card">
+      <div class="fact-val" style="color:var(--red)">£467k</div>
+      <div class="fact-lbl">College Q3 target alone<br>Jul £178k + Aug £211k</div>
+    </div>
+  </div>
+
+  <div class="big-statement">
+    We are currently running at £35,600/month. We need £192,600/month.
+    That is a 5× increase. It requires structural change, not incremental improvement.
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════ S4: PRIORITIES ═══════════════════════════════ -->
+<div class="section">
+  <div class="sec-eyebrow">04 · Immediate Priorities</div>
+  <h2 class="sec-title">Three things that have<br>to happen first.</h2>
+  <p class="sec-sub">These are the non-negotiables. Everything in Section 5 depends on these being done.</p>
+
+  <div class="action-list">
+
+    <div class="action-card urgent">
+      <div class="ac-num red">1</div>
+      <div class="ac-content">
+        <div class="ac-when">Week 1 of April</div>
+        <div class="ac-title">Full pipeline audit — every deal gets a real close date or is removed</div>
+        <div class="ac-desc">
+          71 open NA Pro Sport deals in Pipedrive right now. Every deal must either have a realistic
+          close date assigned or be disqualified — no exceptions.
+          A clean pipeline of 20 qualified deals beats 71 uncertain ones.
+          The output of this audit sets the baseline that all of Section 5 builds from.
+        </div>
+        <div class="ac-owner">→ Sales Lead · Output: Qualified pipeline ≥ £300k with assigned close dates · Deadline: 7 April</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="ac-num teal">2</div>
+      <div class="ac-content">
+        <div class="ac-when">April — decision required this month</div>
+        <div class="ac-title">College: name the Q3 targets or revise the budget now</div>
+        <div class="ac-desc">
+          College Q3 budget is £467k (Jul £178k + Aug £211k). These are institutional contracts —
+          they require 3–6 months from first contact to signed agreement.
+          3–5 named institutions with an identified decision maker must be in pipeline by end of April.
+          If those deals don't exist by name, the budget must be reforecast — not left as an aspirational number.
+          This is the single highest financial ambiguity on the P&L.
+        </div>
+        <div class="ac-owner">→ College Lead · Output: Named pipeline £300k+ confirmed OR revised forecast submitted · Deadline: 30 April</div>
+      </div>
+    </div>
+
+    <div class="action-card">
+      <div class="ac-num teal">3</div>
+      <div class="ac-content">
+        <div class="ac-when">April through June — sustained cadence</div>
+        <div class="ac-title">80+ new Pro Sport 2.0 deal entries every month</div>
+        <div class="ac-desc">
+          July is the single largest PS budget month (£85k). The deals closing in July are being
+          entered right now in April and May. At current entry rates, Q3 PS pipeline coverage is 1.2× — insufficient.
+          80+ new entries per month in April–June builds what Q3 requires.
+          This is a volume target, not a revenue target. It feeds everything downstream.
+        </div>
+        <div class="ac-owner">→ Sales Team · Tracked weekly · Target: 240 new deals entered by 30 June</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════ S5: SALES & MARKETING PLAN ═══════════════════════════════ -->
+<div class="section">
+  <div class="sec-eyebrow">05 · Sales & Marketing Plan</div>
+  <h2 class="sec-title">How we win —<br>top of funnel to close.</h2>
+  <p class="sec-sub">A coordinated plan across Sales and Marketing from April through December. Each function has a defined role at every stage of the funnel.</p>
+
+  <!-- FUNNEL STRIP -->
+  <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:12px;">The Funnel — Where Each Function Plays</div>
+  <div class="funnel-strip">
+    <div class="funnel-stage">
+      <div class="fs-label">Stage 1</div>
+      <div class="fs-title">Top of Funnel<br><span style="color:var(--muted);font-size:13px;font-weight:400">Awareness → Lead</span></div>
+      <div class="fs-fn">
+        <div class="fs-fn-label sales">Sales</div>
+        <ul class="fs-items">
+          <li>200+ outbound touches/month (calls, email, LinkedIn)</li>
+          <li>ICP: Head of Performance / S&C Director at pro clubs</li>
+          <li>College ICP: Director of Athletics, Head of S&C at target universities</li>
+          <li>Referrals from existing customers actively requested</li>
+        </ul>
+      </div>
+      <div class="fs-fn">
+        <div class="fs-fn-label mktg">Marketing</div>
+        <ul class="fs-items">
+          <li>LinkedIn: 3×/week athlete outcomes + team results content</li>
+          <li>Email sequences: PS 2.0 (3-part) + College (3-part) live by April</li>
+          <li>2 professional athlete case studies published by May</li>
+          <li>Event presence: 2 sports performance conferences Q2–Q3</li>
+        </ul>
+      </div>
+    </div>
+    <div class="funnel-stage">
+      <div class="fs-label">Stage 2</div>
+      <div class="fs-title">Pipeline<br><span style="color:var(--muted);font-size:13px;font-weight:400">Demo → Proposal</span></div>
+      <div class="fs-fn">
+        <div class="fs-fn-label sales">Sales</div>
+        <ul class="fs-items">
+          <li>80+ new PS 2.0 deal entries per month (Apr–Jun)</li>
+          <li>Demo → proposal in ≤5 business days from qualification</li>
+          <li>No deal >4 weeks in one stage without escalation</li>
+          <li>Weekly pipeline review — every stuck deal actioned</li>
+        </ul>
+      </div>
+      <div class="fs-fn">
+        <div class="fs-fn-label mktg">Marketing</div>
+        <ul class="fs-items">
+          <li>Updated sales deck with Q1 case study data by end April</li>
+          <li>Objection-handling guide compiled from Q1 loss reasons</li>
+          <li>1 video testimonial per month (Jul/Aug/Sep): athlete or coach</li>
+          <li>ROI calculator for proposal support</li>
+        </ul>
+      </div>
+    </div>
+    <div class="funnel-stage">
+      <div class="fs-label">Stage 3</div>
+      <div class="fs-title">Closing<br><span style="color:var(--muted);font-size:13px;font-weight:400">Proposal → Revenue</span></div>
+      <div class="fs-fn">
+        <div class="fs-fn-label sales">Sales</div>
+        <ul class="fs-items">
+          <li>Proposal → close SLA: 5 business days</li>
+          <li>Contract pre-approved — no legal delay on standard terms</li>
+          <li>Seasonal urgency: align close timing with pre-season windows</li>
+          <li>All existing customers contacted for renewal/upsell by 30 April</li>
+        </ul>
+      </div>
+      <div class="fs-fn">
+        <div class="fs-fn-label mktg">Marketing</div>
+        <ul class="fs-items">
+          <li>Customer success introduction during close process</li>
+          <li>Onboarding materials polished — smooth handoff reduces churn risk</li>
+          <li>Renewal campaign: ROI summary sent to all accounts 60 days before renewal</li>
+          <li>Loss review: every lost deal documented within 48 hours</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- FUNCTION DETAIL COLUMNS -->
+  <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:12px;margin-top:40px;">Quarterly Activity by Function</div>
+  <div class="func-grid">
+
+    <!-- SALES -->
+    <div class="func-col">
+      <div class="func-head" style="background:rgba(0,212,170,.05);">
+        <div class="func-icon">🎯</div>
+        <div class="func-name" style="color:var(--teal)">Sales</div>
+      </div>
+      <div class="func-body">
+        <div class="q-block">
+          <div class="q-label">Q2 — April · May · June</div>
+          <ul class="q-items">
+            <li>Pipeline audit week 1: close date assigned or deal disqualified</li>
+            <li>80+ new PS 2.0 deal entries per month — tracked every Monday</li>
+            <li>All existing Q1 customers contacted for renewal or upsell by 30 April</li>
+            <li>College: 3–5 named institutional targets with decision maker confirmed</li>
+            <li>International: Pipedrive–Xero reconciliation and all missing invoices raised</li>
+            <li>June: Q3 pipeline review — verify coverage ≥2× vs £841k Q3 target</li>
+          </ul>
+        </div>
+        <div class="q-block">
+          <div class="q-label">Q3 — July · August · September</div>
+          <ul class="q-items">
+            <li>Full conversion focus: close April–June pipeline at 50%+ rate</li>
+            <li>July peak month (£85k PS target) — whole team on closing, no prospecting distraction</li>
+            <li>College institutional contracts: execute, sign, onboard</li>
+            <li>ROW: maintain £20k+/month close rate with existing velocity</li>
+            <li>August pre-season window: highest urgency period for club S&C decisions</li>
+            <li>Begin Q4 pipeline build: 60+ new deal entries/month from September</li>
+          </ul>
+        </div>
+        <div class="q-block">
+          <div class="q-label">Q4 — October · November · December</div>
+          <ul class="q-items">
+            <li>Renewals sprint: all 2026 customers contacted for 2027 season renewal</li>
+            <li>College Q4: £84k budget requires 2 additional institutional programmes</li>
+            <li>NA: 80+ new entries/month to seed Q1 2027 pipeline early</li>
+            <li>UK/EU: full activation if territory owners in place by end of Q3</li>
+            <li>End-of-year target: close rate ≥50% on all Q4 pipeline deals</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- MARKETING -->
+    <div class="func-col">
+      <div class="func-head" style="background:rgba(79,142,247,.05);">
+        <div class="func-icon">📣</div>
+        <div class="func-name" style="color:var(--blue)">Marketing</div>
+      </div>
+      <div class="func-body">
+        <div class="q-block">
+          <div class="q-label">Q2 — April · May · June</div>
+          <ul class="q-items blue">
+            <li>PS 2.0 outbound email sequence: 3-part cadence live by end of April</li>
+            <li>College outreach sequence: institutional tone, procurement-focused, live by May</li>
+            <li>2 professional athlete case studies published (video + written format)</li>
+            <li>Updated sales deck: Q1 real-world outcomes, new case study data</li>
+            <li>LinkedIn content: 3×/week — athlete results, team stories, performance data</li>
+            <li>1 sports performance event / conference activation in Q2</li>
+          </ul>
+        </div>
+        <div class="q-block">
+          <div class="q-label">Q3 — July · August · September</div>
+          <ul class="q-items blue">
+            <li>Pre-season campaign: target clubs entering pre-season Aug–Sep with urgency messaging</li>
+            <li>1 athlete or coach video testimonial per month (Jul, Aug, Sep)</li>
+            <li>College campaign: academic outcomes + programme results for procurement audiences</li>
+            <li>Event: presence at 1 major sports science conference (Aug or Sep)</li>
+            <li>Re-engagement email: re-activate Q1 leads that didn't close</li>
+            <li>Objection-handling guide: updated with Q2 loss insights, distributed to sales team</li>
+          </ul>
+        </div>
+        <div class="q-block">
+          <div class="q-label">Q4 — October · November · December</div>
+          <ul class="q-items blue">
+            <li>Annual outcome report: ROI and performance data for all 2026 customers</li>
+            <li>Renewal campaign: email + personal outreach to every account 60 days before renewal</li>
+            <li>2027 planning content: why teams that used PS in-season outperformed</li>
+            <li>College 2027 procurement: institutional content published for Jan–Feb procurement cycles</li>
+            <li>Year-end retrospective: case study bank built from 2026 season results</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- COLLEGE TRACK -->
+  <div class="college-track">
+    <div class="ct-header">
+      <div class="ct-badge">Separate Motion</div>
+      <div class="ct-title">College — Institutional Sales Track</div>
+    </div>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:20px;line-height:1.6;">
+      College is not a volume sales motion. It is an enterprise procurement process with 3–6 month cycles.
+      The entire £467k Q3 College budget rests on 3–5 named institutional contracts. Each step below is a gate — if it slips, the revenue slips with it.
+    </p>
+    <div class="ct-steps">
+      <div class="ct-step">
+        <div class="ct-month">April</div>
+        <div class="ct-action">Name the targets</div>
+        <div class="ct-detail">3–5 institutions confirmed. Decision maker identified by name. Budget holder engaged or a plan to engage them within 2 weeks.</div>
+      </div>
+      <div class="ct-step">
+        <div class="ct-month">May – June</div>
+        <div class="ct-action">Proposal & procurement</div>
+        <div class="ct-detail">Institutional pricing model finalised. Programme proposal template complete. Submitted to procurement by end of June for July–August execution.</div>
+      </div>
+      <div class="ct-step">
+        <div class="ct-month">July – August</div>
+        <div class="ct-action">Sign & onboard</div>
+        <div class="ct-detail">Contract signed. Programme launch. This is the £388k window (Jul £178k + Aug £211k). Delivery must begin on schedule.</div>
+      </div>
+      <div class="ct-step">
+        <div class="ct-month">Q4 Onwards</div>
+        <div class="ct-action">Renew + expand</div>
+        <div class="ct-detail">Convert 2026 programmes to 2027 multi-year commitments. Add 2–3 new institutions for 2027 procurement cycle (begin October).</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- WEEKLY CADENCE -->
+  <div style="font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--muted);margin-bottom:12px;margin-top:40px;">Operating Rhythm — How We Stay on Track</div>
+  <div class="cadence-strip">
+    <div class="cad-card">
+      <div class="cad-freq">Every Monday</div>
+      <div class="cad-name">Pipeline Review</div>
+      <div class="cad-desc">Every open deal reviewed. Stuck deals (>3 weeks in stage) escalated. New entry count vs 80/month target checked. Takes 30 minutes.</div>
+    </div>
+    <div class="cad-card">
+      <div class="cad-freq">Monthly</div>
+      <div class="cad-name">Revenue vs Budget</div>
+      <div class="cad-desc">Xero actuals vs monthly budget. Q3 pipeline coverage assessed. College deal status updated. Any forecast revision flagged immediately.</div>
+    </div>
+    <div class="cad-card">
+      <div class="cad-freq">Quarterly</div>
+      <div class="cad-name">Territory & Plan Review</div>
+      <div class="cad-desc">Territory attainment reviewed. College pipeline go/no-go decision. Marketing activity assessed vs funnel impact. Q+1 plan confirmed.</div>
+    </div>
+    <div class="cad-card">
+      <div class="cad-freq">Every Lost Deal</div>
+      <div class="cad-name">Loss Review</div>
+      <div class="cad-desc">Every lost deal documented within 48 hours — reason, stage lost, decision maker objection. Feeds marketing materials and objection-handling guide.</div>
+    </div>
+  </div>
+
+  <div class="callout teal" style="margin-top:44px;">
+    <div class="callout-label">The Honest Picture</div>
+    <div class="callout-text">
+      Hitting the full FY budget requires structural change in College and International that may not fully materialise in 9 months.
+      However, <strong>a credible base case of £450–600k additional PS+C revenue</strong> is achievable if
+      the Sales and Marketing activities above execute cleanly and Q3 pipeline is built in April–June.
+      January proved the model works. The task is now consistency, coordination, and volume.
+    </div>
+  </div>
+</div>
+
+
+<!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+<div class="footer">
+  Hytro · Q1 2026 Review & Q2 Action Plan &nbsp;·&nbsp;
+  Revenue actuals: Xero (REV&amp;COS-1) &nbsp;·&nbsp;
+  Pipeline: Pipedrive &nbsp;·&nbsp;
+  Budget: REV&amp;COS-1 P&amp;L &nbsp;·&nbsp;
+  18 March 2026
+</div>
+
+
+<!-- ═══════════════════════════════ CHART ═══════════════════════════════ -->
+<script>
+const ctx = document.getElementById('monthlyChart').getContext('2d');
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: ['January', 'February', 'March (MTD)'],
+    datasets: [
+      {
+        label: 'Budget',
+        data: [50905, 69161, 96779],
+        backgroundColor: 'rgba(255,255,255,.07)',
+        borderColor: 'rgba(255,255,255,.2)',
+        borderWidth: 1,
+        borderRadius: 5,
+        order: 2,
+      },
+      {
+        label: 'Actual',
+        data: [53803, 24377, 28618],
+        backgroundColor: [
+          'rgba(34,197,94,.75)',
+          'rgba(240,80,96,.75)',
+          'rgba(247,168,79,.75)'
+        ],
+        borderRadius: 5,
+        order: 1,
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: {
+      legend: {
+        position: 'bottom',
+        labels: { color: '#6b7280', font: { size: 12 }, padding: 20, boxWidth: 14 }
+      },
+      tooltip: {
+        callbacks: {
+          label: c => ' £' + c.raw.toLocaleString()
+        }
+      }
+    },
+    scales: {
+      x: {
+        grid: { color: 'rgba(255,255,255,.04)' },
+        ticks: { color: '#6b7280', font: { size: 13 } }
+      },
+      y: {
+        grid: { color: 'rgba(255,255,255,.04)' },
+        ticks: {
+          color: '#6b7280',
+          font: { size: 12 },
+          callback: v => '£' + (v / 1000).toFixed(0) + 'k'
+        },
+        beginAtZero: true
+      }
+    }
+  }
+});
+</script>
+
+</body>
+</html>
